@@ -10,14 +10,18 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./wasm": {
+      "import": "./dist/wasm/gpac-core.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir=./dist --target=browser --format=esm && bun run build:types",
+    "build": "bun build ./src/index.ts --outdir=./dist --target=browser --format=esm && bun run build:types && bun run copy:wasm",
     "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "copy:wasm": "mkdir -p dist/wasm && cp ../gpac-core/dist-wasm/gpac-core.* dist/wasm/ 2>/dev/null || echo 'WASM files not found - build gpac-core first'",
     "dev": "bun build ./src/index.ts --outdir=./dist --target=browser --format=esm --watch",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

@@ -80,7 +80,9 @@ export interface PlayerOptions {
   readonly analytics?: boolean;
   /** Force a specific performance tier */
   readonly performanceTier?: PerformanceTier;
-  /** Custom WASM module URL */
+  /** Custom WASM JavaScript loader URL */
+  readonly wasmJsUrl?: string;
+  /** Custom WASM binary URL */
   readonly wasmUrl?: string;
   /** Custom codecs base URL */
   readonly codecsUrl?: string;

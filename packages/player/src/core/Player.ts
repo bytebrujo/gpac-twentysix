@@ -12,7 +12,8 @@ import type {
 import { WasmCore, WasmCoreLive } from "../services/WasmCore.js";
 import { CodecManager, CodecManagerLive } from "../services/CodecManager.js";
 import type { PlayerError } from "../errors/index.js";
-import { ContentLoadError } from "../errors/index.js";
+import { ContentLoadError, BifsDecodeError } from "../errors/index.js";
+import { GF_Err } from "../wasm/types.js";
 
 /** Detect device performance tier */
 function detectPerformanceTier(): PerformanceTier {
@@ -109,7 +110,10 @@ export class GPACInteractivePlayer {
     await player.runEffect(
       Effect.gen(function* () {
         const wasmCore = yield* WasmCore;
-        yield* wasmCore.initialize(options.wasmUrl);
+        yield* wasmCore.initialize({
+          jsUrl: options.wasmJsUrl,
+          wasmUrl: options.wasmUrl,
+        });
 
         // Preload H.264 codec
         const codecManager = yield* CodecManager;
@@ -147,7 +151,24 @@ export class GPACInteractivePlayer {
       await this.runEffect(
         Effect.gen(function* () {
           const wasmCore = yield* WasmCore;
-          yield* wasmCore.decodeBifs(data);
+          const module = yield* wasmCore.getModule;
+          const decoder = yield* wasmCore.getBifsDecoder;
+
+          // Copy data to WASM memory
+          const dataPtr = module._malloc(data.length);
+          module.HEAPU8.set(data, dataPtr);
+
+          try {
+            // Decode the BIFS access unit (esId=1, timestamp=0)
+            const err = module._gf_bifs_decode_au(decoder, 1, dataPtr, data.length, 0);
+            if (err !== GF_Err.GF_OK) {
+              return yield* Effect.fail(
+                new BifsDecodeError({ message: `BIFS decode failed: error ${err}` })
+              );
+            }
+          } finally {
+            module._free(dataPtr);
+          }
         })
       );
 
@@ -278,12 +299,21 @@ export class GPACInteractivePlayer {
 
   private startRenderLoop(): void {
     const render = async () => {
-      const rect = this.container.getBoundingClientRect();
+      const _rect = this.container.getBoundingClientRect();
 
+      // TODO: Implement proper rendering using GPAC compositor
+      // For now, this is a placeholder - actual rendering requires:
+      // 1. Setting up EVG surface
+      // 2. Traversing scene graph
+      // 3. Rendering to canvas context
       await this.runEffect(
         Effect.gen(function* () {
+          // Get scene graph root for future rendering
           const wasmCore = yield* WasmCore;
-          yield* wasmCore.render(rect.width, rect.height);
+          const module = yield* wasmCore.getModule;
+          const sceneGraph = yield* wasmCore.getSceneGraph;
+          const _rootNode = module._gf_sg_get_root_node(sceneGraph);
+          // Rendering will be implemented in Phase 6
         })
       );
 
