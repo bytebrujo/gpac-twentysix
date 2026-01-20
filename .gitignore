@@ -10,11 +10,16 @@ packages/gpac-core/**/*.dylib
 packages/gpac-core/**/*.so
 packages/gpac-core/**/*.a
 
-# Node.js
+# Node.js / Bun
 node_modules/
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+bun.lock
+
+# TypeScript build outputs
+dist/
+*.tsbuildinfo
 
 # IDE
 .idea/

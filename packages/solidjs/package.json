@@ -1,0 +1,49 @@
+{
+  "name": "@gpac-interactive/solidjs",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SolidJS component for GPAC Interactive BIFS player",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.tsx --outdir=./dist --target=browser --format=esm --external solid-js && bun run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "dev": "bun build ./src/index.tsx --outdir=./dist --target=browser --format=esm --external solid-js --watch",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpac-interactive/player": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "keywords": [
+    "gpac",
+    "bifs",
+    "interactive-video",
+    "solidjs",
+    "component"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louispauls/gpac-twentysix.git",
+    "directory": "packages/solidjs"
+  }
+}

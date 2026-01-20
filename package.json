@@ -4,9 +4,19 @@
   "private": true,
   "description": "GPAC v2.4 fork stripped to BIFS core for interactive MPEG-4 content",
   "workspaces": [
-    "packages/*"
+    "packages/player",
+    "packages/solidjs"
   ],
   "scripts": {
+    "build": "bun run build:player && bun run build:solidjs",
+    "build:player": "cd packages/player && bun run build",
+    "build:solidjs": "cd packages/solidjs && bun run build",
+    "dev:player": "cd packages/player && bun run dev",
+    "dev:solidjs": "cd packages/solidjs && bun run dev",
+    "test": "bun test",
+    "typecheck": "bun run typecheck:player && bun run typecheck:solidjs",
+    "typecheck:player": "cd packages/player && bun run typecheck",
+    "typecheck:solidjs": "cd packages/solidjs && bun run typecheck",
     "build:gpac": "cd packages/gpac-core && ./configure-minimal.sh && make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)",
     "build:gpac:asan": "cd packages/gpac-core && ./configure-asan.sh && make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)",
     "clean:gpac": "cd packages/gpac-core && make clean",
@@ -17,7 +27,11 @@
     "url": "https://github.com/louispauls/gpac-twentysix.git"
   },
   "license": "LGPL-2.1-or-later",
+  "packageManager": "bun@1.3.0",
   "engines": {
-    "node": ">=18.0.0"
-  }
+    "bun": ">=1.0.0"
+  },
+  "trustedDependencies": [
+    "effect"
+  ]
 }
