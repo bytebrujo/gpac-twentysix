@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPAC Interactive Player - Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .player-container {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #4a4a8a;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #5a5a9a;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #2a2a4a;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      max-width: 800px;
+      width: 100%;
+    }
+    .hotspots {
+      margin-top: 20px;
+      max-width: 800px;
+      width: 100%;
+    }
+    .hotspot-item {
+      padding: 10px;
+      background: #2a2a4a;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>GPAC Interactive Player</h1>
+
+  <div id="player" class="player-container">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666;">
+      Player will load here
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-load">Load Demo</button>
+    <button id="btn-play" disabled>Play</button>
+    <button id="btn-pause" disabled>Pause</button>
+    <button id="btn-seek" disabled>Seek to 10s</button>
+  </div>
+
+  <div class="status">
+    <div>State: <span id="state">idle</span></div>
+    <div>Time: <span id="time">0.00</span>s</div>
+    <div>Hotspots: <span id="hotspot-count">0</span></div>
+  </div>
+
+  <div class="hotspots" id="hotspots-list"></div>
+
+  <script type="module">
+    // This example demonstrates the SDK API
+    // In a real app, you would import from @gpac-interactive/player
+
+    // Simulated player for demo (since we don't have WASM yet)
+    class DemoPlayer {
+      constructor(container) {
+        this.container = container;
+        this.state = { _tag: 'idle' };
+        this.currentTime = 0;
+        this.callbacks = { interaction: [], state: [], error: [] };
+        this.hotspots = [
+          {
+            id: 'product-1',
+            type: 'product',
+            bounds: { x: 100, y: 100, width: 120, height: 80 },
+            visible: true,
+            activeTimeRange: { start: 0, end: 30 },
+            metadata: { name: 'Cool Sneakers', price: '$129' }
+          },
+          {
+            id: 'link-1',
+            type: 'link',
+            bounds: { x: 500, y: 200, width: 100, height: 40 },
+            visible: true,
+            activeTimeRange: { start: 5, end: 25 },
+            metadata: { url: 'https://example.com' }
+          }
+        ];
+      }
+
+      static async create(options) {
+        const player = new DemoPlayer(options.container);
+        // Simulate loading
+        await new Promise(r => setTimeout(r, 500));
+        return player;
+      }
+
+      async load(url) {
+        this.setState({ _tag: 'loading', progress: 0 });
+        await new Promise(r => setTimeout(r, 300));
+        this.setState({ _tag: 'loading', progress: 50 });
+        await new Promise(r => setTimeout(r, 300));
+        this.setState({ _tag: 'loading', progress: 100 });
+        this.setState({ _tag: 'ready' });
+
+        this.container.innerHTML = `
+          <div style="height: 100%; background: linear-gradient(135deg, #1e3c72, #2a5298);
+                      display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center;">
+              <div style="font-size: 24px; margin-bottom: 10px;">🎬 Demo Video</div>
+              <div style="opacity: 0.7;">Interactive content loaded</div>
+            </div>
+          </div>
+        `;
+      }
+
+      play() {
+        if (this.state._tag === 'ready' || this.state._tag === 'paused') {
+          this.setState({ _tag: 'playing', currentTime: this.currentTime });
+          this.startPlayback();
+        }
+      }
+
+      pause() {
+        if (this.state._tag === 'playing') {
+          this.stopPlayback();
+          this.setState({ _tag: 'paused', currentTime: this.currentTime });
+        }
+      }
+
+      seek(time) {
+        this.currentTime = time;
+        if (this.state._tag === 'playing') {
+          this.setState({ _tag: 'playing', currentTime: time });
+        } else if (this.state._tag === 'paused') {
+          this.setState({ _tag: 'paused', currentTime: time });
+        }
+      }
+
+      getHotspots() {
+        return this.hotspots.filter(h =>
+          h.visible &&
+          this.currentTime >= h.activeTimeRange.start &&
+          this.currentTime <= h.activeTimeRange.end
+        );
+      }
+
+      onInteraction(cb) { this.callbacks.interaction.push(cb); }
+      onStateChange(cb) { this.callbacks.state.push(cb); }
+      onError(cb) { this.callbacks.error.push(cb); }
+
+      getAnalytics() {
+        return {
+          totalInteractions: 5,
+          interactionsByType: { click: 3, hover: 2, focus: 0 },
+          interactionsByHotspot: { 'product-1': 3, 'link-1': 2 },
+          averageFps: 59.8,
+          droppedFrames: 2
+        };
+      }
+
+      destroy() {
+        this.stopPlayback();
+      }
+
+      setState(state) {
+        this.state = state;
+        this.callbacks.state.forEach(cb => cb(state));
+      }
+
+      startPlayback() {
+        this.playbackInterval = setInterval(() => {
+          this.currentTime += 0.1;
+          this.setState({ _tag: 'playing', currentTime: this.currentTime });
+        }, 100);
+      }
+
+      stopPlayback() {
+        if (this.playbackInterval) {
+          clearInterval(this.playbackInterval);
+          this.playbackInterval = null;
+        }
+      }
+    }
+
+    // UI Logic
+    const container = document.getElementById('player');
+    const stateEl = document.getElementById('state');
+    const timeEl = document.getElementById('time');
+    const hotspotCountEl = document.getElementById('hotspot-count');
+    const hotspotsListEl = document.getElementById('hotspots-list');
+
+    const btnLoad = document.getElementById('btn-load');
+    const btnPlay = document.getElementById('btn-play');
+    const btnPause = document.getElementById('btn-pause');
+    const btnSeek = document.getElementById('btn-seek');
+
+    let player = null;
+
+    btnLoad.addEventListener('click', async () => {
+      btnLoad.disabled = true;
+      btnLoad.textContent = 'Loading...';
+
+      player = await DemoPlayer.create({ container });
+
+      player.onStateChange((state) => {
+        stateEl.textContent = state._tag;
+        if (state._tag === 'playing' || state._tag === 'paused') {
+          timeEl.textContent = state.currentTime.toFixed(2);
+          updateHotspots();
+        }
+
+        // Enable/disable buttons based on state
+        const canPlay = state._tag === 'ready' || state._tag === 'paused';
+        const canPause = state._tag === 'playing';
+        const canSeek = state._tag !== 'idle' && state._tag !== 'loading';
+
+        btnPlay.disabled = !canPlay;
+        btnPause.disabled = !canPause;
+        btnSeek.disabled = !canSeek;
+      });
+
+      player.onInteraction((event) => {
+        console.log('Interaction:', event);
+      });
+
+      await player.load('/demo/video.mp4');
+      btnLoad.textContent = 'Loaded ✓';
+    });
+
+    btnPlay.addEventListener('click', () => player?.play());
+    btnPause.addEventListener('click', () => player?.pause());
+    btnSeek.addEventListener('click', () => player?.seek(10));
+
+    function updateHotspots() {
+      const hotspots = player?.getHotspots() || [];
+      hotspotCountEl.textContent = hotspots.length;
+
+      hotspotsListEl.innerHTML = hotspots.map(h => `
+        <div class="hotspot-item">
+          <strong>${h.type}</strong>: ${h.id}<br>
+          <small>${JSON.stringify(h.metadata)}</small>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
