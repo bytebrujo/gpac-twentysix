@@ -263,6 +263,13 @@ GF_Err gf_bifs_decode_au(GF_BifsDecoder *codec, u16 ESID, const u8 *data, u32 da
 	if (!codec || !data || codec->dec_memory_mode) return GF_BAD_PARAM;
 	if (!data_length) return GF_OK;
 
+	/* Security: reject oversized BIFS data to prevent resource exhaustion */
+	if (data_length > (BIFS_MAX_SCENE_SIZE_MB * 1024 * 1024)) {
+		GF_LOG(GF_LOG_ERROR, GF_LOG_CODING, ("[BIFS] Input data size %u exceeds maximum allowed %u MB\n",
+			data_length, BIFS_MAX_SCENE_SIZE_MB));
+		return GF_NON_COMPLIANT_BITSTREAM;
+	}
+
 	codec->info = gf_bifs_dec_get_stream(codec, ESID);
 	if (!codec->info) {
 		return GF_BAD_PARAM;

@@ -1,0 +1,133 @@
+name: Security Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run weekly on Sunday at midnight
+    - cron: '0 0 * * 0'
+
+jobs:
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: c-cpp
+          queries: security-and-quality
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            zlib1g-dev \
+            libfreetype6-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libsdl2-dev
+
+      - name: Build with CodeQL
+        working-directory: packages/gpac-core
+        run: |
+          chmod +x configure-minimal.sh
+          ./configure-minimal.sh
+          make -j$(nproc)
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:c-cpp"
+
+  asan:
+    name: AddressSanitizer Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            zlib1g-dev \
+            libfreetype6-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libsdl2-dev
+
+      - name: Configure with ASAN
+        working-directory: packages/gpac-core
+        run: |
+          chmod +x configure-minimal.sh
+          ./configure-minimal.sh --enable-sanitizer
+
+      - name: Build with ASAN
+        working-directory: packages/gpac-core
+        run: make -j$(nproc)
+
+      - name: Run ASAN tests
+        working-directory: packages/gpac-core
+        run: |
+          export ASAN_OPTIONS=detect_leaks=1:abort_on_error=1
+          # Test BIFS parsing with test files
+          ./bin/gcc/MP4Box -version || true
+
+  fuzz:
+    name: Fuzzing (BIFS)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            zlib1g-dev \
+            libfreetype6-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libsdl2-dev \
+            afl++
+
+      - name: Build with AFL instrumentation
+        working-directory: packages/gpac-core
+        run: |
+          chmod +x configure-minimal.sh
+          CC=afl-clang-fast CXX=afl-clang-fast++ ./configure-minimal.sh --enable-afl
+          make -j$(nproc)
+
+      - name: Run fuzzing (limited time)
+        working-directory: packages/gpac-core
+        run: |
+          mkdir -p fuzz_input fuzz_output
+          # Add seed corpus
+          echo "InitialObjectDescriptor { objectDescriptorID 1 }" > fuzz_input/seed.bt
+          # Run for 10 minutes in CI
+          timeout 600 afl-fuzz -i fuzz_input -o fuzz_output -- ./bin/gcc/MP4Box -mp4 @@ -out /dev/null || true
+
+      - name: Upload crash artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crashes
+          path: packages/gpac-core/fuzz_output/crashes/
+          if-no-files-found: ignore

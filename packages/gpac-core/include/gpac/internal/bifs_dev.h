@@ -36,6 +36,30 @@
 
 #ifndef GPAC_DISABLE_BIFS
 
+/*
+ * Security limits for BIFS decoding - prevents resource exhaustion attacks
+ * These can be overridden at compile time with -DBIFS_MAX_NODES=xxx etc.
+ */
+#ifndef BIFS_MAX_NODES
+#define BIFS_MAX_NODES 100000
+#endif
+
+#ifndef BIFS_MAX_DEPTH
+#define BIFS_MAX_DEPTH 256
+#endif
+
+#ifndef BIFS_MAX_STRING_LEN
+#define BIFS_MAX_STRING_LEN 65536
+#endif
+
+#ifndef BIFS_MAX_SCENE_SIZE_MB
+#define BIFS_MAX_SCENE_SIZE_MB 50
+#endif
+
+/* Macro to check scene size limits */
+#define BIFS_CHECK_SCENE_SIZE(codec, size) \
+    ((size) > (BIFS_MAX_SCENE_SIZE_MB * 1024 * 1024) ? GF_NON_COMPLIANT_BITSTREAM : GF_OK)
+
 /*defined to support BIFS predictive MF fields*/
 //#define GPAC_ENABLE_BIFS_PMF
 

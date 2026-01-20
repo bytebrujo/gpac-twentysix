@@ -7,8 +7,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build:gpac": "cd packages/gpac-core && ./configure-minimal.sh && make -j$(sysctl -n hw.ncpu)",
-    "clean:gpac": "cd packages/gpac-core && make clean"
+    "build:gpac": "cd packages/gpac-core && ./configure-minimal.sh && make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)",
+    "build:gpac:asan": "cd packages/gpac-core && ./configure-asan.sh && make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)",
+    "clean:gpac": "cd packages/gpac-core && make clean",
+    "test:gpac": "cd packages/gpac-core && DYLD_LIBRARY_PATH=bin/gcc LD_LIBRARY_PATH=bin/gcc ./bin/gcc/MP4Box -version"
   },
   "repository": {
     "type": "git",
