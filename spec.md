@@ -940,3 +940,105 @@ BIFS provides **native scene graph interactivity** - the hotspots, buttons, and 
 - Live event overlays (sports stats, concert info)
 
 No overlay system can replicate this. The fork investment is worth it.
+
+---
+
+## Implementation Log
+
+### Phase 4: Server-Side Tools + Editor MVP
+**Completed:** 2026-01-20 at 14:15 UTC
+
+#### Packages Created
+
+| Package | Description | Status |
+|---------|-------------|--------|
+| `@gpac-interactive/shared` | Zod schemas for Hotspot, Marker, SceneOp, CompileRequest/Result | ✅ Complete |
+| `@gpac-interactive/aot-compiler` | TypeScript → SceneOp compiler with security analysis | ✅ Complete (18 tests) |
+| `@gpac-interactive/compiler` | REST API service (Bun.serve) with MP4Box subprocess | ✅ Complete |
+| `@gpac-interactive/editor` | SolidJS visual editor with Vite | ✅ Complete |
+
+#### API Endpoints Implemented
+
+```
+POST /api/compile    - BT/XMT + scripts → MP4
+POST /api/validate   - Check source validity
+POST /api/preview    - Generate GIF preview
+GET  /api/health     - Service health check
+```
+
+#### Editor Features Verified
+
+- [x] Toolbar with tool selection (select, pan, rectangle hotspot, circle hotspot, marker)
+- [x] Canvas with drag-to-create hotspots
+- [x] Properties panel showing hotspot details (ID, Type, Bounds, Time Range)
+- [x] Timeline with hotspot time ranges
+- [x] Zoom controls (tested to 144%)
+- [x] Grid overlay toggle
+- [x] Project name editing
+
+#### AOT Compiler Security Constraints
+
+Forbidden patterns (compile-time errors):
+- `eval()`, `new Function()`
+- Dynamic property access: `node[propName]`
+- `setTimeout`/`setInterval`
+
+Allowed patterns:
+- Property assignments: `node.opacity = 0.5`
+- Conditionals: `if (event.type === 'click') { ... }`
+- For-of loops: `for (const h of hotspots) { ... }`
+
+#### Docker Configuration
+
+- `Dockerfile` - Multi-stage build for compiler service
+- `Dockerfile.editor` - Editor build with nginx
+- `docker-compose.yml` - Full stack orchestration
+- `nginx.conf` - SPA routing + API proxy
+
+#### Test Results
+
+```
+45 tests passing across 5 files
+- packages/player: 27 tests
+- packages/aot-compiler: 18 tests
+```
+
+#### Dependencies on Prior Phases
+
+- Requires Phase 1-3 complete for full compilation (MP4Box binary from `bun run build:gpac`)
+- Editor preview works without native build (UI-only testing)
+
+#### Files Created
+
+```
+packages/
+├── shared/
+│   ├── src/schemas.ts       # Zod schemas + types
+│   └── src/index.ts
+├── aot-compiler/
+│   ├── src/analyzer.ts      # Forbidden pattern detection
+│   ├── src/compiler.ts      # TS → SceneOp transformation
+│   ├── src/errors.ts
+│   └── test/compiler.test.ts
+├── compiler/
+│   ├── src/server.ts        # Bun.serve() REST API
+│   ├── src/mp4box.ts        # MP4Box subprocess wrapper
+│   └── src/preview.ts       # GIF generation
+└── editor/
+    ├── src/App.tsx
+    ├── src/components/      # Toolbar, Canvas, Timeline, PropertiesPanel
+    ├── src/stores/project.ts
+    └── vite.config.ts
+
+Dockerfile
+Dockerfile.editor
+docker-compose.yml
+nginx.conf
+```
+
+#### Next Steps
+
+1. Build native GPAC: `bun run build:gpac`
+2. Run compiler service: `bun run start:compiler`
+3. Run editor: `bun run dev:editor`
+4. Docker deployment: `bun run docker:compose`

@@ -35,6 +35,4 @@ compositor/scene.o: compositor/scene.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_x3d.h

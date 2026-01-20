@@ -1,0 +1,40 @@
+services:
+  compiler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - HOST=0.0.0.0
+      - OUTPUT_DIR=/app/output
+      - TEMP_DIR=/app/temp
+      - BASE_URL=http://localhost:3001
+    volumes:
+      - compiler-output:/app/output
+      - compiler-temp:/app/temp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  editor:
+    build:
+      context: .
+      dockerfile: Dockerfile.editor
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE=http://compiler:3001/api
+    depends_on:
+      compiler:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  compiler-output:
+  compiler-temp:

@@ -37,6 +37,4 @@ compositor/mpeg4_gradients.o: compositor/mpeg4_gradients.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   compositor/texturing.h

@@ -3,6 +3,7 @@
 # Strips out: SVG, LaSer, X3D, streaming, crypto, DRM, most audio/video codecs
 
 ./configure \
+  --static-bin \
   --disable-svg \
   --disable-laser \
   --disable-x3d \

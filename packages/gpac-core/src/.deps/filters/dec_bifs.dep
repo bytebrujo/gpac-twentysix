@@ -33,6 +33,4 @@ filters/dec_bifs.o: filters/dec_bifs.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/modules/font.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/modules/video_out.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/modules/audio_out.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/modules/audio_out.h

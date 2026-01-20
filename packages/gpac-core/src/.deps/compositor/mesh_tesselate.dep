@@ -20,5 +20,4 @@ compositor/mesh_tesselate.o: compositor/mesh_tesselate.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_svg.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h \
-  compositor/gl_inc.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h

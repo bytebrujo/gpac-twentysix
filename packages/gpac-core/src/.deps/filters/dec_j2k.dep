@@ -12,10 +12,4 @@ filters/dec_j2k.o: filters/dec_j2k.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/constants.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/isomedia.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/mpeg4_odf.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
-  /opt/homebrew/Cellar/openjpeg/2.5.4/include/openjpeg-2.5/openjpeg.h \
-  /opt/homebrew/Cellar/openjpeg/2.5.4/include/openjpeg-2.5/opj_config.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h

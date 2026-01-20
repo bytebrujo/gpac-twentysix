@@ -1,6 +1,4 @@
-../modules/dektec_out/dektec_video_decl.o: \
-  ../modules/dektec_out/dektec_video_decl.c \
-  ../modules/dektec_out/dektec_video.h \
+filters/enc_png.o: filters/enc_png.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/filters.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
@@ -15,7 +13,10 @@
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/thread.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/module.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/avparse.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/mpeg4_odf.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
+  /opt/homebrew/opt/libpng/include/libpng16/png.h \
+  /opt/homebrew/opt/libpng/include/libpng16/pnglibconf.h \
+  /opt/homebrew/opt/libpng/include/libpng16/pngconf.h

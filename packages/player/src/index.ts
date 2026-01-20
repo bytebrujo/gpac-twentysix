@@ -57,4 +57,52 @@ export type {
 } from "./wasm/index.js";
 
 // Renderer
-export { Canvas2DRenderer, BIFSNodeTag } from "./renderer/index.js";
+export {
+  Canvas2DRenderer,
+  BIFSNodeTag,
+  WebGLRenderer,
+  createRenderer,
+  getRecommendedRendererType,
+  isRendererTypeAvailable,
+  isWebGL2Supported,
+  ShaderManager,
+} from "./renderer/index.js";
+export type {
+  IRenderer,
+  IVideoRenderer,
+  MaterialState,
+  TransformState,
+  RenderingContext,
+  RendererType,
+  RendererOptions,
+  RendererFactoryOptions,
+  ShaderProgram,
+  ShaderProgramType,
+  FocusRingStyle,
+  NodeHighlightStyle,
+} from "./renderer/index.js";
+export { DEFAULT_FOCUS_RING_STYLE, DEFAULT_NODE_HIGHLIGHT_STYLE } from "./renderer/index.js";
+
+// Adapters
+export { VideoJSAdapter } from "./adapters/index.js";
+export type { VideoJSPlayer, VideoJSAdapterOptions } from "./adapters/index.js";
+
+// Accessibility
+export { KeyboardNavigator } from "./accessibility/index.js";
+export type { FocusState, KeyboardNavigatorOptions } from "./accessibility/index.js";
+
+// Devtools
+export { SceneGraphInspector, InspectorOverlay, DEFAULT_HIGHLIGHT_STYLE } from "./devtools/index.js";
+export type {
+  InspectorNode,
+  InspectorField,
+  InspectorFieldValue,
+  InspectorSelection,
+  InspectorSnapshot,
+  SceneGraphInspectorOptions,
+  NodeCategory,
+  NodeStatistics,
+  HighlightStyle,
+  InspectorOverlayOptions,
+} from "./devtools/index.js";
+export { InspectorFieldType } from "./devtools/index.js";

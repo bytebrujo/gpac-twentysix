@@ -41,7 +41,5 @@ jsmods/scene_js.o: jsmods/scene_js.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/mpeg4_odf.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   jsmods/../filter_core/filter_session.h \
   jsmods/../filter_core/../scenegraph/qjs_common.h

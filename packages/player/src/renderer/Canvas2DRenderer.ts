@@ -367,4 +367,179 @@ export class Canvas2DRenderer {
     this.ctx.canvas.width = width;
     this.ctx.canvas.height = height;
   }
+
+  /**
+   * Get the rendering context
+   */
+  getContext(): CanvasRenderingContext2D {
+    return this.ctx;
+  }
+
+  /**
+   * Get the canvas element
+   */
+  getCanvas(): HTMLCanvasElement {
+    return this.ctx.canvas;
+  }
+
+  /**
+   * Dispose of renderer resources
+   */
+  dispose(): void {
+    // Canvas2D doesn't have resources to dispose
+  }
+
+  /**
+   * Render a focus ring around bounds (for accessibility)
+   */
+  renderFocusRing(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    style: {
+      color?: [number, number, number];
+      width?: number;
+      offset?: number;
+      cornerRadius?: number;
+      animationPhase?: number;
+    } = {}
+  ): void {
+    const {
+      color = [0.31, 0.27, 0.9],
+      width: ringWidth = 3,
+      offset = 4,
+      cornerRadius = 4,
+      animationPhase,
+    } = style;
+
+    this.ctx.save();
+
+    // Apply coordinate transform (BIFS center origin)
+    this.ctx.translate(this.width / 2, this.height / 2);
+    this.ctx.scale(1, -1);
+
+    // Calculate ring bounds
+    const ringX = x - offset;
+    const ringY = y - offset;
+    const ringW = width + offset * 2;
+    const ringH = height + offset * 2;
+
+    // Set stroke style
+    let alpha = 1;
+    if (animationPhase !== undefined) {
+      // Pulsing animation
+      alpha = 0.5 + 0.5 * Math.sin(animationPhase * Math.PI * 2);
+    }
+
+    this.ctx.strokeStyle = `rgba(${Math.round(color[0] * 255)}, ${Math.round(color[1] * 255)}, ${Math.round(color[2] * 255)}, ${alpha})`;
+    this.ctx.lineWidth = ringWidth;
+
+    // Draw rounded rectangle
+    this.ctx.beginPath();
+    this.roundedRect(ringX, ringY, ringW, ringH, cornerRadius);
+    this.ctx.stroke();
+
+    // Draw outer glow for better visibility
+    this.ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.5})`;
+    this.ctx.lineWidth = ringWidth + 2;
+    this.ctx.beginPath();
+    this.roundedRect(ringX - 1, ringY - 1, ringW + 2, ringH + 2, cornerRadius + 1);
+    this.ctx.stroke();
+
+    this.ctx.restore();
+  }
+
+  /**
+   * Draw a rounded rectangle path
+   */
+  private roundedRect(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    radius: number
+  ): void {
+    const r = Math.min(radius, width / 2, height / 2);
+    this.ctx.moveTo(x + r, y);
+    this.ctx.lineTo(x + width - r, y);
+    this.ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    this.ctx.lineTo(x + width, y + height - r);
+    this.ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    this.ctx.lineTo(x + r, y + height);
+    this.ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    this.ctx.lineTo(x, y + r);
+    this.ctx.quadraticCurveTo(x, y, x + r, y);
+    this.ctx.closePath();
+  }
+
+  /**
+   * Render a node highlight for devtools
+   */
+  renderNodeHighlight(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    style: {
+      fillColor?: [number, number, number, number];
+      borderColor?: [number, number, number];
+      borderWidth?: number;
+      label?: string;
+      labelFontSize?: number;
+    } = {}
+  ): void {
+    const {
+      fillColor = [0.31, 0.53, 0.97, 0.2],
+      borderColor = [0.31, 0.53, 0.97],
+      borderWidth = 2,
+      label,
+      labelFontSize = 12,
+    } = style;
+
+    this.ctx.save();
+
+    // Apply coordinate transform (BIFS center origin)
+    this.ctx.translate(this.width / 2, this.height / 2);
+    this.ctx.scale(1, -1);
+
+    // Fill
+    this.ctx.fillStyle = `rgba(${Math.round(fillColor[0] * 255)}, ${Math.round(fillColor[1] * 255)}, ${Math.round(fillColor[2] * 255)}, ${fillColor[3]})`;
+    this.ctx.fillRect(x, y, width, height);
+
+    // Border
+    this.ctx.strokeStyle = `rgb(${Math.round(borderColor[0] * 255)}, ${Math.round(borderColor[1] * 255)}, ${Math.round(borderColor[2] * 255)})`;
+    this.ctx.lineWidth = borderWidth;
+    this.ctx.strokeRect(x, y, width, height);
+
+    // Label
+    if (label) {
+      this.ctx.scale(1, -1); // Flip back for text
+
+      const labelY = -(y + height);
+      const padding = 4;
+
+      // Measure text
+      this.ctx.font = `${labelFontSize}px monospace`;
+      const metrics = this.ctx.measureText(label);
+      const textWidth = metrics.width;
+      const textHeight = labelFontSize;
+
+      // Background
+      this.ctx.fillStyle = `rgb(${Math.round(borderColor[0] * 255)}, ${Math.round(borderColor[1] * 255)}, ${Math.round(borderColor[2] * 255)})`;
+      this.ctx.fillRect(
+        x - 1,
+        labelY - textHeight - padding * 2,
+        textWidth + padding * 2,
+        textHeight + padding * 2
+      );
+
+      // Text
+      this.ctx.fillStyle = "#ffffff";
+      this.ctx.textBaseline = "top";
+      this.ctx.fillText(label, x + padding - 1, labelY - textHeight - padding);
+    }
+
+    this.ctx.restore();
+  }
 }

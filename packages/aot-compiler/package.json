@@ -1,0 +1,45 @@
+{
+  "name": "@gpac-interactive/aot-compiler",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AOT compiler for TypeScript interaction scripts to scene graph operations",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir=./dist --target=node --format=esm && bun run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "dev": "bun build ./src/index.ts --outdir=./dist --target=node --format=esm --watch",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpac-interactive/shared": "workspace:*",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "keywords": [
+    "gpac",
+    "bifs",
+    "compiler",
+    "aot",
+    "typescript"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louispauls/gpac-twentysix.git",
+    "directory": "packages/aot-compiler"
+  }
+}

@@ -35,7 +35,5 @@ compositor/visual_manager_3d_gl.o: compositor/visual_manager_3d_gl.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   compositor/visual_manager_2d.h compositor/visual_manager_3d.h \
-  compositor/texturing.h compositor/gl_inc.h
+  compositor/texturing.h

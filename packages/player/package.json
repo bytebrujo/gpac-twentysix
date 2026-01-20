@@ -22,7 +22,7 @@
     "build": "bun build ./src/index.ts --outdir=./dist --target=browser --format=esm && bun run build:types && bun run copy:wasm",
     "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
     "copy:wasm": "mkdir -p dist/wasm && cp ../gpac-core/dist-wasm/gpac-core.* dist/wasm/ 2>/dev/null || echo 'WASM files not found - build gpac-core first'",
-    "demo": "bun run build && cd demo && bun --bun serve .",
+    "demo": "bun run build && cd ../.. && npx serve -l 3000 -o /packages/player/demo/",
     "dev": "bun build ./src/index.ts --outdir=./dist --target=browser --format=esm --watch",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

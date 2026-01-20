@@ -35,8 +35,6 @@ compositor/svg_geometry.o: compositor/svg_geometry.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   compositor/visual_manager_2d.h compositor/visual_manager_3d.h \
   compositor/nodes_stacks.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_x3d.h

@@ -18,8 +18,4 @@ filter_core/filter_session.o: filter_core/filter_session.c \
   filter_core/../scenegraph/qjs_common.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
   filter_core/../scenegraph/../quickjs/quickjs.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/modules/video_out.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/module.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h

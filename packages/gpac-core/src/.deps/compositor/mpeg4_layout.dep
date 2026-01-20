@@ -37,7 +37,5 @@ compositor/mpeg4_layout.o: compositor/mpeg4_layout.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   compositor/mpeg4_grouping.h compositor/visual_manager.h \
   compositor/visual_manager_2d.h compositor/visual_manager_3d.h

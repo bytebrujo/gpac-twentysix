@@ -34,8 +34,6 @@ filters/compose.o: filters/compose.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bifs.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/camera.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/mesh.h \
   filters/../filter_core/filter_session.h \
   filters/../filter_core/../scenegraph/qjs_common.h \
   filters/../filter_core/../scenegraph/../quickjs/quickjs.h \

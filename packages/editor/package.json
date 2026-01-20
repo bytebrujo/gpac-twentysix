@@ -1,0 +1,38 @@
+{
+  "name": "@gpac-interactive/editor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Visual editor for GPAC Interactive content",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpac-interactive/shared": "workspace:*",
+    "@gpac-interactive/player": "workspace:*",
+    "@gpac-interactive/solidjs": "workspace:*",
+    "@solidjs/router": "^0.15.0",
+    "solid-js": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  },
+  "keywords": [
+    "gpac",
+    "bifs",
+    "editor",
+    "solidjs",
+    "interactive-video"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louispauls/gpac-twentysix.git",
+    "directory": "packages/editor"
+  }
+}

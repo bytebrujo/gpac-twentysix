@@ -1,0 +1,49 @@
+{
+  "name": "@gpac-interactive/compiler",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Compiler service for BT/XMT to MP4 compilation",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build ./src/server.ts --outdir=./dist --target=bun --format=esm && bun build ./src/index.ts --outfile=./dist/index.js --target=bun --format=esm && bun run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist",
+    "dev": "bun run --watch src/server.ts",
+    "start": "bun run src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpac-interactive/shared": "workspace:*",
+    "@gpac-interactive/aot-compiler": "workspace:*",
+    "sharp": "^0.33.0",
+    "gifenc": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "gpac",
+    "bifs",
+    "compiler",
+    "mp4box",
+    "service"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louispauls/gpac-twentysix.git",
+    "directory": "packages/compiler"
+  }
+}

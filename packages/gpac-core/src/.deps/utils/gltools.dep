@@ -12,5 +12,4 @@ utils/gltools.o: utils/gltools.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/constants.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
-  utils/../compositor/gl_inc.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h

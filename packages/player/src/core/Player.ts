@@ -14,6 +14,7 @@ import { CodecManager, CodecManagerLive } from "../services/CodecManager.js";
 import type { PlayerError } from "../errors/index.js";
 import { ContentLoadError, BifsDecodeError } from "../errors/index.js";
 import { GF_Err } from "../wasm/types.js";
+import { KeyboardNavigator, type FocusState } from "../accessibility/index.js";
 
 /** Detect device performance tier */
 function detectPerformanceTier(): PerformanceTier {
@@ -45,6 +46,7 @@ function getConfigForTier(tier: PerformanceTier): SceneConfig {
 type InteractionCallback = (event: InteractionEvent) => void;
 type StateChangeCallback = (state: PlayerState) => void;
 type ErrorCallback = (error: PlayerError) => void;
+type FocusChangeCallback = (state: FocusState) => void;
 
 /** Main player class - public API */
 export class GPACInteractivePlayer {
@@ -61,11 +63,15 @@ export class GPACInteractivePlayer {
   private interactionCallbacks: InteractionCallback[] = [];
   private stateChangeCallbacks: StateChangeCallback[] = [];
   private errorCallbacks: ErrorCallback[] = [];
+  private focusChangeCallbacks: FocusChangeCallback[] = [];
 
-  private analytics: InteractionAnalytics = {
+  private keyboardNavigator!: KeyboardNavigator;
+
+  // Mutable internal analytics (readonly when exposed via getAnalytics())
+  private analytics = {
     totalInteractions: 0,
-    interactionsByType: { click: 0, hover: 0, focus: 0 },
-    interactionsByHotspot: {},
+    interactionsByType: { click: 0, hover: 0, focus: 0 } as Record<string, number>,
+    interactionsByHotspot: {} as Record<string, number>,
     averageFps: 0,
     droppedFrames: 0,
   };
@@ -80,6 +86,21 @@ export class GPACInteractivePlayer {
     this._config = config;
     this.runtime = runtime;
     this.scope = scope;
+
+    // Initialize keyboard navigator
+    this.keyboardNavigator = new KeyboardNavigator({
+      spatialNavigation: true,
+      onFocusChange: (state) => {
+        this.focusChangeCallbacks.forEach((cb) => cb(state));
+      },
+      onActivate: (event) => {
+        this.emitInteraction(event);
+      },
+      getCurrentTime: () => this.currentTime,
+    });
+
+    // Attach to container
+    this.keyboardNavigator.attach(container);
   }
 
   /** Create a new player instance */
@@ -266,14 +287,60 @@ export class GPACInteractivePlayer {
     };
   }
 
+  /** Register focus change callback */
+  onFocusChange(callback: FocusChangeCallback): () => void {
+    this.focusChangeCallbacks.push(callback);
+    return () => {
+      const index = this.focusChangeCallbacks.indexOf(callback);
+      if (index >= 0) this.focusChangeCallbacks.splice(index, 1);
+    };
+  }
+
   /** Get analytics data */
   getAnalytics(): InteractionAnalytics {
     return { ...this.analytics };
   }
 
+  // =========================================================================
+  // Keyboard Navigation Methods
+  // =========================================================================
+
+  /** Focus the next hotspot */
+  focusNextHotspot(): void {
+    this.keyboardNavigator.focusNext();
+  }
+
+  /** Focus the previous hotspot */
+  focusPreviousHotspot(): void {
+    this.keyboardNavigator.focusPrevious();
+  }
+
+  /** Focus a specific hotspot by ID */
+  focusHotspot(id: string): boolean {
+    return this.keyboardNavigator.focusHotspot(id);
+  }
+
+  /** Clear hotspot focus */
+  clearFocus(): void {
+    this.keyboardNavigator.clearFocus();
+  }
+
+  /** Activate the currently focused hotspot */
+  activateFocusedHotspot(): void {
+    this.keyboardNavigator.activateFocused();
+  }
+
+  /** Get current focus state */
+  getFocusState(): FocusState {
+    return this.keyboardNavigator.getFocusState();
+  }
+
   /** Cleanup resources */
   async destroy(): Promise<void> {
     this.stopRenderLoop();
+
+    // Dispose keyboard navigator
+    this.keyboardNavigator.dispose();
 
     await this.runEffect(
       Effect.gen(function* () {
@@ -295,6 +362,17 @@ export class GPACInteractivePlayer {
   private setState(state: PlayerState): void {
     this.state = state;
     this.stateChangeCallbacks.forEach((cb) => cb(state));
+  }
+
+  private emitInteraction(event: InteractionEvent): void {
+    // Update analytics
+    this.analytics.totalInteractions++;
+    this.analytics.interactionsByType[event.type]++;
+    this.analytics.interactionsByHotspot[event.hotspot.id] =
+      (this.analytics.interactionsByHotspot[event.hotspot.id] ?? 0) + 1;
+
+    // Notify listeners
+    this.interactionCallbacks.forEach((cb) => cb(event));
   }
 
   private startRenderLoop(): void {

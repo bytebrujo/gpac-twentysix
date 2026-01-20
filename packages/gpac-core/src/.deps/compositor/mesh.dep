@@ -22,5 +22,4 @@ compositor/mesh.o: compositor/mesh.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_x3d.h \
-  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h \
-  compositor/gl_inc.h
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h

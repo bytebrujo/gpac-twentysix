@@ -167,6 +167,7 @@
     </div>
   </div>
 
+  <script src="./wasm/gpac-core.js"></script>
   <script type="module">
     // Import from dist (after build)
     const logEl = document.getElementById('log');
@@ -199,9 +200,6 @@
         initBtn.disabled = true;
         log('Loading GPAC WASM module...');
         updateStatus('wasmStatus', 'Loading...');
-
-        // Load the Emscripten module
-        const GPACCore = (await import('./wasm/gpac-core.js')).default;
 
         log('Initializing module...');
         gpacModule = await GPACCore({
@@ -257,8 +255,8 @@
         loadBtn.disabled = true;
         log(`Loading ${fileName}...`);
 
-        // Fetch the MP4 file
-        const response = await fetch(`../../test-videos/bifs/${fileName}`);
+        // Fetch the MP4 file (path relative to repo root when served from there)
+        const response = await fetch(`/test-videos/bifs/${fileName}`);
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }

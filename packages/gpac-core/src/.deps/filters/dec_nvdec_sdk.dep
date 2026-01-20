@@ -4,5 +4,4 @@ filters/dec_nvdec_sdk.o: filters/dec_nvdec_sdk.c \
   /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
   /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
-  filters/dec_nvdec_sdk.h filters/../compositor/gl_inc.h \
-  filters/../../src/compositor/gl_inc.h
+  filters/dec_nvdec_sdk.h filters/../../src/compositor/gl_inc.h
