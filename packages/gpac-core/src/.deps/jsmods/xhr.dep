@@ -1,0 +1,4 @@
+jsmods/xhr.o: jsmods/xhr.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  jsmods/../quickjs/quickjs.h

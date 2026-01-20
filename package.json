@@ -1,0 +1,21 @@
+{
+  "name": "gpac-twentysix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GPAC v2.4 fork stripped to BIFS core for interactive MPEG-4 content",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:gpac": "cd packages/gpac-core && ./configure-minimal.sh && make -j$(sysctl -n hw.ncpu)",
+    "clean:gpac": "cd packages/gpac-core && make clean"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/louispauls/gpac-twentysix.git"
+  },
+  "license": "LGPL-2.1-or-later",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

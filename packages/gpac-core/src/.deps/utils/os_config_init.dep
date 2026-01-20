@@ -1,0 +1,10 @@
+utils/os_config_init.o: utils/os_config_init.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h

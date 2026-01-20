@@ -1,0 +1,7 @@
+compositor/svg_text.o: compositor/svg_text.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h

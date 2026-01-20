@@ -1,0 +1,9 @@
+utils/color.o: utils/color.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/color.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h

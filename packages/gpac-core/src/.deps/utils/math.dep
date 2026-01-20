@@ -1,0 +1,4 @@
+utils/math.o: utils/math.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h

@@ -1,0 +1,24 @@
+scenegraph/dom_js.o: scenegraph/dom_js.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/scenegraph_dev.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_vrml.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_svg.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/path2d.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events_constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/thread.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
+  scenegraph/qjs_common.h scenegraph/../quickjs/quickjs.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_svg.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/xml.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h

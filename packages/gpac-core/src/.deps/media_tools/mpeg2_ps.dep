@@ -1,0 +1,11 @@
+media_tools/mpeg2_ps.o: media_tools/mpeg2_ps.c media_tools/mpeg2_ps.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/avparse.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/bitstream.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/mpeg4_odf.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/sync_layer.h

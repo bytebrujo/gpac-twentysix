@@ -1,0 +1,12 @@
+utils/os_divers.o: utils/os_divers.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/revision.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/thread.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/token.h

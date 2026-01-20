@@ -1,0 +1,20 @@
+scenegraph/vrml_interpolators.o: scenegraph/vrml_interpolators.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/scenegraph_dev.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_vrml.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_svg.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/path2d.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events_constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/thread.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_x3d.h

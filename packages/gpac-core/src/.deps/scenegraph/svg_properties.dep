@@ -1,0 +1,13 @@
+scenegraph/svg_properties.o: scenegraph/svg_properties.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_svg.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/path2d.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events_constants.h

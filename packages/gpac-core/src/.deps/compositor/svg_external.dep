@@ -1,0 +1,21 @@
+compositor/svg_external.o: compositor/svg_external.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/mediaobject.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/filters.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events_constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_vrml.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_svg.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/svg_types.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/path2d.h

@@ -1,0 +1,23 @@
+filter_core/filter_register.o: filter_core/filter_register.c \
+  filter_core/filter_session.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/thread.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/filters.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/events_constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/constants.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/download.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/main.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/utf.h \
+  filter_core/../scenegraph/qjs_common.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  filter_core/../scenegraph/../quickjs/quickjs.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/network.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/module.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/config_file.h

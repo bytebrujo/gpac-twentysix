@@ -1,0 +1,12 @@
+bifs/bifs_node_tables.o: bifs/bifs_node_tables.c \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/internal/bifs_tables.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/nodes_mpeg4.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph_vrml.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/scenegraph.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/list.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/tools.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/setup.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/config.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/version.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/Remotery.h \
+  /Users/louis/gpac-twentysix/packages/gpac-core/include/gpac/maths.h
