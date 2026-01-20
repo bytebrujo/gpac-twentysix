@@ -55,3 +55,6 @@ export type {
   TrackInfo,
   SampleData,
 } from "./wasm/index.js";
+
+// Renderer
+export { Canvas2DRenderer, BIFSNodeTag } from "./renderer/index.js";
